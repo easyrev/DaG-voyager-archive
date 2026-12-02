@@ -2,6 +2,7 @@
 @import '../../styles/contentStyle/110-folder-theme-and-container.css';
 @import '../../styles/contentStyle/120-folder-multi-select.css';
 @import '../../styles/contentStyle/130-folder-menus-and-dialogs.css';
+@import '../../styles/contentStyle/150-notebooks-corner-toggle.css';
 @import '../../styles/contentStyle/190-folder-import-dialog.css';
 @import '../../styles/contentStyle/250-folder-project-picker-and-instructions.css';
 @import '../../styles/contentStyle/300-hide-archived-nudge.css';
