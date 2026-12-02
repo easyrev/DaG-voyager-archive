@@ -17,6 +17,15 @@
       "matches": ["https://gemini.google.com/*"],
       "js": ["src/pages/dag/content.ts"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "exclude_matches": [
+        "https://gemini.google.com/share/*",
+        "https://gemini.google.com/u/*/share/*"
+      ],
+      "js": ["src/pages/dag/projects.ts"],
+      "run_at": "document_idle"
     }
   ]
 }

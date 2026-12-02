@@ -1,12 +1,3 @@
-@import '../../styles/contentStyle/005-ui-tokens.css';
-@import '../../styles/contentStyle/110-folder-theme-and-container.css';
-@import '../../styles/contentStyle/120-folder-multi-select.css';
-@import '../../styles/contentStyle/130-folder-menus-and-dialogs.css';
-@import '../../styles/contentStyle/190-folder-import-dialog.css';
-@import '../../styles/contentStyle/250-folder-project-picker-and-instructions.css';
-@import '../../styles/contentStyle/300-hide-archived-nudge.css';
-@import '../../styles/contentStyle/310-floating-reentry-fab.css';
-
 html[data-gv-platform='gemini'] {
   --gv-dag-body: 16px;
   --gv-dag-heading: 1.25;
