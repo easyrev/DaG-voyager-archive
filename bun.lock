@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "gemini-voyager",
+      "name": "dag",
       "dependencies": {
         "@floating-ui/dom": "1.8.0",
         "@headless-tree/core": "1.7.0",

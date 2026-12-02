@@ -1,4 +1,13 @@
 {
+  "dagProjects": {
+    "message": "Proyectos"
+  },
+  "dagHeadingSize": {
+    "message": "Tamaño de los títulos"
+  },
+  "dagAccountFolders": {
+    "message": "Separar proyectos por cuenta de Google"
+  },
   "extName": {
     "message": "Voyager",
     "description": "Extension name"

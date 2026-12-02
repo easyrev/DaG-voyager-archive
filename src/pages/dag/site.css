@@ -1,0 +1,55 @@
+@import '../../styles/contentStyle/005-ui-tokens.css';
+@import '../../styles/contentStyle/110-folder-theme-and-container.css';
+@import '../../styles/contentStyle/120-folder-multi-select.css';
+@import '../../styles/contentStyle/130-folder-menus-and-dialogs.css';
+@import '../../styles/contentStyle/190-folder-import-dialog.css';
+@import '../../styles/contentStyle/250-folder-project-picker-and-instructions.css';
+@import '../../styles/contentStyle/300-hide-archived-nudge.css';
+@import '../../styles/contentStyle/310-floating-reentry-fab.css';
+
+html[data-gv-platform='gemini'] {
+  --gv-dag-body: 16px;
+  --gv-dag-heading: 1.25;
+}
+
+/* Gemini has shipped both Angular Markdown nodes and React turn sections. */
+:is(
+  message-content,
+  .markdown-main-panel,
+  model-response .markdown,
+  section[data-test-id='model-response']
+) {
+  font-size: var(--gv-dag-body) !important;
+
+  :is(p, li, blockquote, td, th) {
+    font-size: var(--gv-dag-body) !important;
+    line-height: 1.6 !important;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    --gv-dag-level: 0;
+    font-size: calc(
+      var(--gv-dag-body) * (1 + (var(--gv-dag-heading) - 1) * var(--gv-dag-level))
+    ) !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+    margin-block: 1.05em 0.35em !important;
+  }
+  h1 {
+    --gv-dag-level: 1;
+  }
+  h2 {
+    --gv-dag-level: 0.65;
+  }
+  h3 {
+    --gv-dag-level: 0.35;
+  }
+  :is(h1, h2, h3, h4, h5, h6) :is(span, strong, b) {
+    font-size: inherit !important;
+  }
+}
+
+.query-text-line,
+[data-testid='user-prompt-content'] > p {
+  font-size: var(--gv-dag-body) !important;
+}

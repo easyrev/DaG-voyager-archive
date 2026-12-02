@@ -34,7 +34,11 @@ export function createSidebarHeader(options: SidebarHeaderOptions): HTMLElement 
   ensureFolderHeaderStyle();
   const header = createFolderHeader({
     // Match the style of Recent section title
-    title: { tag: 'h1', labelKey: 'folder_title', className: 'gds-label-l' },
+    title: {
+      tag: 'h1',
+      labelKey: import.meta.env.MODE === 'dag' ? 'dagProjects' : 'folder_title',
+      className: 'gds-label-l',
+    },
     collapse: { onToggle: options.onToggleCollapsed },
     openMenu: (event, _anchor, items) => headerMenus.openActions(event, items),
     actions: folderHeaderActions({

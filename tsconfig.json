@@ -37,6 +37,7 @@
     "packages/bridge-protocol/test",
     "utils",
     "vite.config.base.ts",
+    "vite.config.dag.ts",
     "vite.config.chrome.ts",
     "vite.config.firefox.ts",
     "vite.config.safari.ts"

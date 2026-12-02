@@ -11,6 +11,9 @@ const FORKS_ONLY = [
   'src/core/utils/__tests__/manifestPermissions.test.ts',
 ];
 
+// Export fixtures include ZIP headers with local DOS timestamps.
+process.env.TZ = 'UTC';
+
 export default defineConfig({
   define: {
     'import.meta.env.VOYAGER_CATALOG_REVISION': JSON.stringify(
@@ -25,9 +28,9 @@ export default defineConfig({
     // fresh process, which halves the run. vmRealm.ts gives that realm the
     // globals the default pool had.
     pool: 'vmThreads',
-    // A worker keeps every finished file's VM context until it is recycled, by
-    // default at RAM / workers. At 2GB, three workers peak near 6.5GB, not 8.4GB.
-    vmMemoryLimit: '2GB',
+    // Each worker retains jsdom contexts until recycling. Bound local contention on a daily-use Mac.
+    maxWorkers: process.env.CI ? undefined : 1,
+    vmMemoryLimit: process.env.CI ? '2GB' : '512MB',
     projects: [
       { extends: true, test: { name: 'vm', exclude: FORKS_ONLY } },
       { extends: true, test: { name: 'forks', include: FORKS_ONLY, pool: 'forks' } },

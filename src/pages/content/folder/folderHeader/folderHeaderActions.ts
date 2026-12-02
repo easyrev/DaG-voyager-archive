@@ -57,8 +57,9 @@ function transferItems(
 export function folderHeaderActions(options: FolderHeaderActionsOptions): FolderHeaderAction[] {
   const { activity, reveal, symbolFont = false, transfer, settings } = options;
   const size = options.iconSize ?? 18;
+  const projectsOnly = import.meta.env.MODE === 'dag';
   return [
-    ...(options.extra ?? []),
+    ...(projectsOnly ? [] : (options.extra ?? [])),
     ...(transfer
       ? [
           {
@@ -70,8 +71,8 @@ export function folderHeaderActions(options: FolderHeaderActionsOptions): Folder
           },
         ]
       : []),
-    cloudMenuAction(options.cloud, { reveal }),
-    ...(settings
+    ...(projectsOnly ? [] : [cloudMenuAction(options.cloud, { reveal })]),
+    ...(!projectsOnly && settings
       ? [
           {
             className: 'gv-folder-settings-btn',
@@ -84,7 +85,7 @@ export function folderHeaderActions(options: FolderHeaderActionsOptions): Folder
       : []),
     // A pressed bell stays visible while the reveal buttons fade but keep their
     // space, so it sits next to "create" with all of them on its left.
-    ...(activity
+    ...(!projectsOnly && activity
       ? [
           {
             className: activity.className ?? 'gv-folder-activity-toggle',

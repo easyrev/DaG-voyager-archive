@@ -1,5 +1,6 @@
 node_modules/
 .build/
+/dist_dag/
 /dist_chrome/
 /dist_chrome_dev/
 /dist_edge/

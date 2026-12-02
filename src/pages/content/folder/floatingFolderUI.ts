@@ -161,7 +161,7 @@ export class FloatingFolderUI {
     return mountFloatingPanel({
       data: store.data,
       policy: FOLDER_SITE_POLICIES.gemini,
-      cloudActions: true,
+      cloudActions: import.meta.env.MODE !== 'dag',
       hintKeys: HINT_KEYS,
       dataReady: store.canEdit && store.accountUnknown !== true,
       accountNotice: accountNotice(store.accountUnknown === true),

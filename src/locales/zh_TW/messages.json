@@ -1,4 +1,13 @@
 {
+  "dagProjects": {
+    "message": "專案"
+  },
+  "dagHeadingSize": {
+    "message": "標題大小"
+  },
+  "dagAccountFolders": {
+    "message": "按 Google 帳戶分開專案"
+  },
   "extName": {
     "message": "Voyager",
     "description": "擴充功能名稱"

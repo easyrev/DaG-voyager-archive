@@ -66,13 +66,13 @@ export interface FolderPlatformDefinition {
 const FROZEN_FOLDER_PLATFORMS = {
   gemini: {
     hosts: ['gemini.google.com', 'business.gemini.google'],
-    folderStorageKey: StorageKeys.FOLDER_DATA,
+    folderStorageKey: import.meta.env.MODE === 'dag' ? 'dagFolderData' : StorageKeys.FOLDER_DATA,
     accountIsolationStorageKey: StorageKeys.GV_ACCOUNT_ISOLATION_ENABLED_GEMINI,
     syncsSharedData: true,
     folderExport: null,
     driveFoldersFileName: 'gemini-voyager-folders.json',
     syncsConversationExtras: true,
-    backupNamespace: 'gemini-folders',
+    backupNamespace: import.meta.env.MODE === 'dag' ? 'dag-folders' : 'gemini-folders',
     lastUploadTimeField: 'lastUploadTime',
     lastUploadTimeStorageKey: 'gvLastUploadTime',
     lastSyncTimeField: 'lastSyncTime',

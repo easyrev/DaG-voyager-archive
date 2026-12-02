@@ -16,8 +16,8 @@ const docsToolingPaths = [
   'sponsorkit/**',
 ];
 const readmePathsInCi = ['README.md', '.github/README_*.md'];
+// Translated Voyager guides still show upstream badges. DaG has its own root README.
 const readmePaths = [
-  'README.md',
   '.github/README_AR.md',
   '.github/README_ES.md',
   '.github/README_FR.md',
